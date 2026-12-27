@@ -1,0 +1,240 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { profile } from "@/data/profile";
+import { serviceOfferings, engagementProcess } from "@/data/services";
+---
+
+<BaseLayout
+  title={`Services | ${profile.wordmark}.`}
+  description="Freelance and advisory services in Data Analytics & BI, Machine Learning & AI, Data Automation, and supporting Web Applications."
+>
+  <section class="page-hero" data-theme="dark">
+    <div class="container">
+      <h1 class="page-title">Services</h1>
+      <p class="page-subtitle">
+        Practical data, BI, machine learning, and automation delivery for teams that need clear
+        outcomes and maintainable systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="offerings-heading">
+    <div class="container">
+      <h2 id="offerings-heading" class="section-heading">Areas of work</h2>
+      <p class="section-intro">
+        Core engagements center on data analytics, machine learning, and automation, with web and
+        application development available when a project needs a dedicated user interface.
+      </p>
+
+      <div class="services-grid">
+        {
+          serviceOfferings.map((service) => (
+            <article class="service-card">
+              <p class="service-audience">{service.audience}</p>
+              <h3 class="service-title">{service.title}</h3>
+              <p class="service-summary">{service.summary}</p>
+              <ul class="service-deliverables">
+                {service.deliverables.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section process-section" aria-labelledby="process-heading">
+    <div class="container">
+      <h2 id="process-heading" class="section-heading">How an engagement works</h2>
+      <div class="process-grid">
+        {
+          engagementProcess.map((item) => (
+            <div class="process-step">
+              <span class="step-num">{item.step}</span>
+              <h3 class="step-title">{item.title}</h3>
+              <p class="step-detail">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="services-cta">
+        <div>
+          <h2 class="cta-title">Have a problem worth scoping?</h2>
+          <p class="cta-text">
+            Share a brief overview of your data, goals, and constraints to start a discovery
+            conversation.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="/contact/" class="btn btn-primary">
+            Start a conversation <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .page-title {
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .page-subtitle {
+    margin-top: var(--space-4);
+    font-size: clamp(16px, 1.3vw, 19px);
+    color: var(--hero-muted);
+    max-width: 60ch;
+  }
+
+  .services-grid {
+    margin-top: var(--space-8);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .service-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .service-audience {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .service-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .service-summary {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .service-deliverables {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .service-deliverables li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .service-deliverables li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  .process-section {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .process-grid {
+    margin-top: var(--space-8);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .process-step {
+    padding: var(--space-6);
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .step-num {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .step-title {
+    margin-top: var(--space-2);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .step-detail {
+    margin-top: var(--space-2);
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .services-cta {
+    margin-top: var(--space-12);
+    padding: var(--space-8);
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    justify-content: space-between;
+  }
+
+  .cta-title {
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 700;
+  }
+
+  .cta-text {
+    margin-top: var(--space-2);
+    color: var(--hero-muted);
+    max-width: 54ch;
+  }
+
+  @media (min-width: 768px) {
+    .services-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .services-cta {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "./BaseLayout.astro";
+import type { WorkEntry } from "@/lib/work";
+import { profile } from "@/data/profile";
+import Icon from "@/components/Icon.astro";
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: data.title,
+  description: data.summary,
+  author: {
+    "@type": "Person",
+    name: profile.fullName,
+  },
+  keywords: data.categories.join(", "),
+};
+---
+
+<BaseLayout
+  title={`${data.title} | ${profile.wordmark}.`}
+  description={data.summary}
+  ogType="article"
+  structuredData={structuredData}
+>
+  <article class="case-study">
+    <header class="case-header" data-theme="dark">
+      <div class="container">
+        <a href="/work/" class="back-link">
+          <span aria-hidden="true">&larr;</span> All work
+        </a>
+
+        <div class="meta-row">
+          <span class="meta-pill">{data.projectType}</span>
+          <span class="meta-pill">{data.status}</span>
+          {data.categories.map((cat) => <span class="meta-text">{cat}</span>)}
+        </div>
+
+        <h1 class="case-title">{data.title}</h1>
+        <p class="case-summary">{data.summary}</p>
+
+        <dl class="case-facts">
+          <div>
+            <dt>Role</dt>
+            <dd>{data.role}</dd>
+          </div>
+          {
+            data.organization && (
+              <div>
+                <dt>Context</dt>
+                <dd>{data.organization}</dd>
+              </div>
+            )
+          }
+          {
+            data.stack.length > 0 && (
+              <div>
+                <dt>Stack</dt>
+                <dd>{data.stack.join(" · ")}</dd>
+              </div>
+            )
+          }
+        </dl>
+
+        {
+          (data.demoUrl || data.repoUrl) && (
+            <div class="case-links">
+              {data.demoUrl && (
+                <a
+                  href={data.demoUrl}
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live demo <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              {data.repoUrl && (
+                <a
+                  href={data.repoUrl}
+                  class="btn btn-ghost-dark"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      data.cover && (
+        <div class="container case-cover-wrap">
+          <Picture
+            src={data.cover}
+            alt={data.coverAlt ?? data.title}
+            widths={[720, 1200]}
+            sizes="(max-width: 768px) 92vw, 1200px"
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            class="case-cover"
+            style={`object-position: ${data.coverPosition}`}
+          />
+        </div>
+      )
+    }
+
+    <div class="container case-body">
+      <div class="prose">
+        <slot />
+      </div>
+
+      {
+        data.confidentialityNote && (
+          <aside class="note-box">
+            <strong>Scope &amp; disclosure note:</strong> {data.confidentialityNote}
+          </aside>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-header {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--hero-muted);
+    min-height: 44px;
+    margin-bottom: var(--space-4);
+  }
+
+  .back-link:hover {
+    color: var(--hero-text);
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta-pill {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background-color: var(--hero-navy);
+    color: var(--hero-text);
+    border: 1px solid var(--hero-border);
+  }
+
+  .meta-text {
+    font-size: 13px;
+    color: var(--hero-muted);
+  }
+
+  .case-title {
+    font-size: clamp(32px, 4.4vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+  }
+
+  .case-summary {
+    margin-top: var(--space-4);
+    font-size: clamp(17px, 1.4vw, 20px);
+    color: var(--hero-muted);
+    max-width: 62ch;
+  }
+
+  .case-facts {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--hero-border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-6);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .case-facts dt {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hero-muted);
+  }
+
+  .case-facts dd {
+    margin-top: var(--space-1);
+    font-size: 15px;
+    color: var(--hero-text);
+  }
+
+  .case-links {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .case-cover-wrap {
+    margin-top: var(--space-8);
+  }
+
+  .case-cover {
+    width: 100%;
+    aspect-ratio: 2.4 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+
+  .case-body {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .prose {
+    max-width: 68ch;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose :global(h2) {
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-3);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: var(--space-4);
+    color: var(--ink);
+  }
+
+  .prose :global(ul) {
+    list-style: disc;
+    padding-left: 20px;
+  }
+
+  .prose :global(code),
+  .prose :global(a) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .note-box {
+    margin-top: var(--space-8);
+    max-width: 68ch;
+    padding: var(--space-4) var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

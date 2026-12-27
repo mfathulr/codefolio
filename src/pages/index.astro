@@ -1,0 +1,127 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/Hero.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
+import CapabilitiesSection from "@/components/CapabilitiesSection.astro";
+import AboutPreview from "@/components/AboutPreview.astro";
+import ContactCTA from "@/components/ContactCTA.astro";
+import Icon from "@/components/Icon.astro";
+import { profile } from "@/data/profile";
+import { getFeaturedWork } from "@/lib/work";
+
+const featuredWork = await getFeaturedWork(3);
+---
+
+<BaseLayout
+  title={`${profile.wordmark}. | ${profile.roleLine}`}
+  description={`${profile.fullName}: Data Scientist, BI Developer, and ML Engineer building practical analytics, machine learning, and software solutions.`}
+>
+  <Hero />
+
+  <section id="work" class="selected-work" aria-labelledby="selected-work-heading">
+    <div class="container">
+      <div class="work-header">
+        <div>
+          <h2 id="selected-work-heading" class="section-heading">Selected work</h2>
+        </div>
+        <a href="/work/" class="view-all-link">
+          View all work <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      {
+        featuredWork.length > 0 ? (
+          <div class="work-grid-wrap">
+            <ProjectGrid entries={featuredWork} />
+          </div>
+        ) : (
+          <div class="work-empty">
+            <p class="work-empty-title">Case studies are currently in review.</p>
+            <p class="work-empty-body">
+              Detailed project write-ups and verified screenshots are being prepared for public
+              release. In the meantime, you can explore public code or request a walkthrough
+              directly.
+            </p>
+            <div class="work-empty-actions">
+              {profile.contact.github && (
+                <a
+                  href={profile.contact.github}
+                  class="btn btn-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View GitHub <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              <a href="/contact/" class="btn btn-primary">
+                Request a walkthrough
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <CapabilitiesSection />
+  <AboutPreview />
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .selected-work {
+    padding-block: clamp(40px, 5vw, 64px) clamp(48px, 6vw, 80px);
+  }
+
+  .work-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    min-height: 44px;
+    padding-block: 8px;
+  }
+
+  .view-all-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .work-empty {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: clamp(24px, 4vw, 40px);
+    max-width: 72ch;
+  }
+
+  .work-empty-title {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .work-empty-body {
+    margin-top: var(--space-2);
+    color: var(--muted);
+  }
+
+  .work-empty-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

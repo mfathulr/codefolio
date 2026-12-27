@@ -1,0 +1,130 @@
+---
+import { WORK_CATEGORIES, WORK_TYPES } from "@/content.config";
+
+interface Props {
+  totalCount: number;
+}
+
+const { totalCount } = Astro.props;
+const categories = ["All", ...WORK_CATEGORIES];
+---
+
+<div class="work-filter" data-work-filter>
+  <div class="filter-pills" role="group" aria-label="Filter projects by discipline">
+    {
+      categories.map((category) => (
+        <button
+          type="button"
+          class:list={["filter-pill", { "is-active": category === "All" }]}
+          data-filter-category={category}
+          aria-pressed={category === "All" ? "true" : "false"}
+        >
+          {category}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="filter-controls">
+    <label class="type-label" for="work-type-select">Type</label>
+    <select id="work-type-select" class="type-select" data-filter-type>
+      <option value="all">All types</option>
+      {
+        WORK_TYPES.map((type) => (
+          <option value={type}>{type.charAt(0).toUpperCase() + type.slice(1)}</option>
+        ))
+      }
+    </select>
+    <p class="filter-status" data-filter-status aria-live="polite">
+      Showing {totalCount} {totalCount === 1 ? "project" : "projects"}
+    </p>
+  </div>
+</div>
+
+<script>
+  import "@/scripts/work-filter";
+</script>
+
+<style>
+  .work-filter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter-pill {
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-pill:hover {
+    border-color: var(--ink);
+  }
+
+  .filter-pill.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .type-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .type-select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+  }
+
+  .filter-status {
+    font-size: 14px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .work-filter {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-status {
+      margin-left: var(--space-2);
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { profile } from "@/data/profile";
+---
+
+<BaseLayout
+  title={`Page not found | ${profile.wordmark}.`}
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1 class="not-found-title">Page not found</h1>
+      <p class="not-found-body">
+        The page you requested does not exist or may have moved. Use one of the links below to
+        continue.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">Return home</a>
+        <a href="/work/" class="btn btn-secondary">Browse work</a>
+        <a href="/contact/" class="btn btn-secondary">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(64px, 10vw, 120px);
+  }
+
+  .not-found-title {
+    margin-top: var(--space-2);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .not-found-body {
+    margin-top: var(--space-4);
+    max-width: 52ch;
+    color: var(--muted);
+  }
+
+  .not-found-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

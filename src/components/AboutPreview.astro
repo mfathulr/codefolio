@@ -1,0 +1,58 @@
+---
+import { profile } from "@/data/profile";
+import Icon from "./Icon.astro";
+---
+
+<section id="about" class="section about-preview" aria-labelledby="about-heading">
+  <div class="container about-grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 id="about-heading" class="section-heading">
+        Mathematics foundation, applied engineering.
+      </h2>
+    </div>
+
+    <div class="about-copy">
+      <p class="prose-measure">{profile.bio[0]}</p>
+      <p class="prose-measure">{profile.bio[1]}</p>
+      <div class="about-link-wrap">
+        <a href="/about/" class="btn btn-secondary">
+          Read full background
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-preview {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .about-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--muted);
+  }
+
+  .about-link-wrap {
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 1024px) {
+    .about-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-12);
+    }
+  }
+</style>

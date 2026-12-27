@@ -1,0 +1,110 @@
+---
+import { Picture } from "astro:assets";
+import type { WorkEntry } from "@/lib/work";
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+---
+
+<article
+  class="project-card"
+  data-categories={data.categories.join("|")}
+  data-type={data.projectType}
+>
+  <a href={`/work/${entry.id}/`} class="card-link">
+    <div class="card-media">
+      {
+        data.cover && (
+          <Picture
+            src={data.cover}
+            alt={data.coverAlt ?? data.title}
+            widths={[420, 720]}
+            sizes="(max-width: 767px) 92vw, (max-width: 1023px) 45vw, 30vw"
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            loading="lazy"
+            class="card-image"
+            style={`object-position: ${data.coverPosition}`}
+          />
+        )
+      }
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span>{data.categories[0]}</span>
+        {data.status !== "published" && <span class="card-status">· {data.status}</span>}
+      </div>
+      <h3 class="card-title">{data.title}</h3>
+      <p class="card-summary">{data.summary}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+    border-color: #b6c3d4;
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card-media {
+    aspect-ratio: 2.4 / 1;
+    background-color: var(--hero-navy);
+    overflow: hidden;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex: 1;
+  }
+
+  .card-meta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .card-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .card-summary {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>

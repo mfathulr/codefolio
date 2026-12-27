@@ -1,0 +1,60 @@
+:root {
+  /* Colors: Dark Hero */
+  --hero-bg: #0b1220;
+  --hero-navy: #14243b;
+  --hero-text: #f8fafc;
+  --hero-muted: #cbd5e1;
+  --hero-border: rgba(248, 250, 252, 0.14);
+
+  /* Colors: Light Canvas */
+  --canvas: #edf1f7;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --ink: #0b1220;
+  --muted: #475569;
+  --border: #d8e0ea;
+
+  /* Accent & Focus */
+  --accent: #0055e9;
+  --accent-hover: #0045c2;
+  --accent-soft: rgba(0, 85, 233, 0.08);
+  --focus: #2563eb;
+  --focus-on-dark: #60a5fa;
+
+  /* Typography */
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Scale */
+  --text-hero: clamp(42px, 5.2vw, 80px);
+  --text-h2: clamp(30px, 3.2vw, 48px);
+  --text-h3: clamp(20px, 1.8vw, 24px);
+  --text-body: clamp(16px, 1.1vw, 18px);
+  --text-meta: 14px;
+
+  /* Spacing (4/8px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Layout */
+  --content-max: 1320px;
+  --gutter: clamp(20px, 6.8vw, 112px);
+  --header-height: 80px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+}

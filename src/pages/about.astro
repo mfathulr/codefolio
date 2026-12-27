@@ -1,0 +1,283 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import portrait from "@/assets/portrait/fathul-portrait.png";
+import { profile } from "@/data/profile";
+import Icon from "@/components/Icon.astro";
+---
+
+<BaseLayout
+  title={`About | ${profile.wordmark}.`}
+  description={`Background, experience timeline, education, and technical capabilities of ${profile.fullName}.`}
+>
+  <section class="page-hero" data-theme="dark">
+    <div class="container about-hero-grid">
+      <div>
+        <h1 class="page-title">About</h1>
+        <p class="page-subtitle">{profile.fullName} | {profile.roleLine}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-layout">
+      <div class="bio-column">
+        <div class="portrait-card">
+          <Picture
+            src={portrait}
+            alt={`Portrait of ${profile.fullName}`}
+            widths={[320, 480]}
+            sizes="(max-width: 767px) 240px, 280px"
+            formats={["avif", "webp"]}
+            fallbackFormat="webp"
+            class="about-portrait"
+          />
+        </div>
+
+        <div class="bio-paragraphs">
+          {profile.bio.map((paragraph) => <p class="prose-measure">{paragraph}</p>)}
+        </div>
+
+        {
+          profile.contact.cvUrl && (
+            <div class="cv-action">
+              <a href={profile.contact.cvUrl} class="btn btn-primary">
+                Download CV <Icon name="arrow-up-right" size={16} />
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="details-column">
+        <section aria-labelledby="experience-heading" class="detail-block">
+          <h2 id="experience-heading" class="block-heading">Experience</h2>
+          <ol class="timeline">
+            {
+              profile.experience.map((item) => (
+                <li class="timeline-item">
+                  <div class="timeline-meta">
+                    <span class="timeline-period">{item.period}</span>
+                    <span class="timeline-type">{item.engagementType}</span>
+                  </div>
+                  <h3 class="timeline-role">{item.role}</h3>
+                  <p class="timeline-org">{item.organization}</p>
+                  <p class="timeline-summary">{item.summary}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section aria-labelledby="education-heading" class="detail-block">
+          <h2 id="education-heading" class="block-heading">Education</h2>
+          {
+            profile.education.map((edu) => (
+              <div class="edu-card">
+                <h3 class="edu-degree">{edu.degree}</h3>
+                <p class="edu-inst">{edu.institution}</p>
+                <p class="edu-details">{edu.details}</p>
+              </div>
+            ))
+          }
+        </section>
+
+        <section aria-labelledby="skills-heading" class="detail-block">
+          <h2 id="skills-heading" class="block-heading">Technical Stack</h2>
+          <div class="skills-grid">
+            {
+              profile.skills.map((group) => (
+                <div class="skill-group">
+                  <h3 class="skill-group-title">{group.group}</h3>
+                  <p class="skill-items">{group.items.join(" · ")}</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .page-title {
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .page-subtitle {
+    margin-top: var(--space-4);
+    font-size: clamp(16px, 1.3vw, 19px);
+    color: var(--hero-muted);
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .portrait-card {
+    width: min(100%, 280px);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--hero-bg);
+    border: 1px solid var(--border);
+  }
+
+  .about-portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .bio-paragraphs {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    color: var(--ink);
+  }
+
+  .cv-action {
+    margin-top: var(--space-6);
+  }
+
+  .details-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .block-heading {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .timeline-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+  }
+
+  .timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .timeline-period {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .timeline-role {
+    margin-top: var(--space-2);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .timeline-org {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .timeline-summary {
+    margin-top: var(--space-2);
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .edu-card {
+    margin-top: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+  }
+
+  .edu-degree {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .edu-inst {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .edu-details {
+    margin-top: var(--space-2);
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .skills-grid {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .skill-group {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .skill-group-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .skill-items {
+    margin-top: var(--space-1);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 768px) {
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-layout {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>

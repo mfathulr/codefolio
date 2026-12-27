@@ -1,0 +1,103 @@
+---
+import { profile } from "@/data/profile";
+import Icon from "./Icon.astro";
+---
+
+<section id="contact" class="section cta-section" aria-labelledby="cta-heading">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-copy">
+        <p class="eyebrow">Contact</p>
+        <h2 id="cta-heading" class="section-heading">
+          Open to meaningful roles and scoped client work.
+        </h2>
+        <p class="section-intro">
+          Whether you are hiring for Data Science, BI, or ML Engineering, or scoping an applied
+          data or automation project, reach out directly.
+        </p>
+      </div>
+
+      <div class="cta-paths">
+        <div class="cta-path">
+          <h3 class="path-title">Career &amp; Full-Time Roles</h3>
+          <p class="path-desc">
+            Data Science, Business Intelligence, and Machine Learning Engineering opportunities.
+          </p>
+          <a href="/contact/" class="btn btn-primary">
+            Get in touch <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="cta-path">
+          <h3 class="path-title">Freelance &amp; Advisory</h3>
+          <p class="path-desc">
+            Analytics dashboards, forecasting models, data pipelines, and supporting web tools.
+          </p>
+          <div class="path-actions">
+            <a href="/services/" class="btn btn-secondary">View services</a>
+            <a href={`mailto:${profile.contact.email}`} class="btn btn-secondary">
+              Email directly
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .cta-paths {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .cta-path {
+    padding: var(--space-6);
+    background-color: var(--canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .path-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .path-desc {
+    font-size: 15px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .path-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .cta-paths {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

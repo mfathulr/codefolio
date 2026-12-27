@@ -1,0 +1,121 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectGrid from "@/components/ProjectGrid.astro";
+import WorkFilter from "@/components/WorkFilter.astro";
+import Icon from "@/components/Icon.astro";
+import { profile } from "@/data/profile";
+import { getPublishedWork } from "@/lib/work";
+
+const projects = await getPublishedWork();
+---
+
+<BaseLayout
+  title={`Work | ${profile.wordmark}.`}
+  description="Public projects and case studies across Data Analytics & BI, Data Science, AI & Machine Learning, and Web & Applications."
+>
+  <section class="page-hero" data-theme="dark">
+    <div class="container">
+      <h1 class="page-title">Work</h1>
+      <p class="page-subtitle">
+        Selected research, product builds, and applied data projects. Only verified, public-ready
+        case studies are published here.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {
+        projects.length > 0 ? (
+          <>
+            <WorkFilter totalCount={projects.length} />
+            <ProjectGrid entries={projects} />
+            <p class="empty-filter-msg" data-filter-empty hidden>
+              No published projects match the selected filter combination.
+            </p>
+          </>
+        ) : (
+          <div class="empty-state">
+            <h2>Project archive under review</h2>
+            <p>
+              Case studies are currently being verified for accuracy, visual assets, and
+              confidentiality compliance before public release.
+            </p>
+            <div class="empty-actions">
+              {profile.contact.github && (
+                <a
+                  href={profile.contact.github}
+                  class="btn btn-secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore GitHub <Icon name="arrow-up-right" size={16} />
+                </a>
+              )}
+              <a href="/contact/" class="btn btn-primary">
+                Contact for project overview
+              </a>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .page-title {
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .page-subtitle {
+    margin-top: var(--space-4);
+    font-size: clamp(16px, 1.3vw, 19px);
+    color: var(--hero-muted);
+    max-width: 60ch;
+  }
+
+  .empty-filter-msg {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--muted);
+  }
+
+  .empty-state {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: clamp(24px, 4vw, 48px);
+    max-width: 72ch;
+  }
+
+  .empty-state h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .empty-state p {
+    margin-top: var(--space-3);
+    color: var(--muted);
+  }
+
+  .empty-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

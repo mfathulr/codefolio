@@ -1,0 +1,145 @@
+---
+import { primaryNav } from "@/data/navigation";
+import { profile } from "@/data/profile";
+
+const currentYear = new Date().getFullYear();
+
+const externalLinks = [
+  profile.contact.whatsapp ? { label: "WhatsApp", href: profile.contact.whatsapp.url } : null,
+  profile.contact.linkedin ? { label: "LinkedIn", href: profile.contact.linkedin } : null,
+  profile.contact.github ? { label: "GitHub", href: profile.contact.github } : null,
+  ...profile.contact.freelanceLinks.map((item) => ({ label: item.label, href: item.url })),
+].filter((item): item is { label: string; href: string } => item !== null);
+---
+
+<footer class="site-footer" data-theme="dark">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-wordmark">
+        {profile.wordmark}<span class="dot" aria-hidden="true">.</span>
+      </a>
+      <p class="footer-role">{profile.roleLine}</p>
+    </div>
+
+    <div class="footer-links-group">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-nav">
+          {
+            primaryNav.map((item) => (
+              <li>
+                <a href={item.href} class="footer-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <ul class="footer-social" aria-label="Direct contact and external profiles">
+        <li>
+          <a href={`mailto:${profile.contact.email}`} class="footer-link">
+            Email
+          </a>
+        </li>
+        {
+          externalLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="footer-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {currentYear} {profile.fullName}. All rights reserved.</p>
+    <p>{profile.location}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--hero-bg);
+    color: var(--hero-muted);
+    padding-block: var(--space-12) var(--space-8);
+    border-top: 1px solid rgba(248, 250, 252, 0.08);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    justify-content: space-between;
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--hero-text);
+  }
+
+  .footer-wordmark .dot {
+    color: var(--accent);
+  }
+
+  .footer-role {
+    margin-top: var(--space-2);
+    font-size: 14px;
+    color: var(--hero-muted);
+  }
+
+  .footer-links-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-12);
+  }
+
+  .footer-nav,
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .footer-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--hero-muted);
+    padding-block: 4px;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-link:hover {
+    color: var(--hero-text);
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(248, 250, 252, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 13px;
+    color: var(--hero-muted);
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+</style>

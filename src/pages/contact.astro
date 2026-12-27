@@ -1,0 +1,194 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+import { profile } from "@/data/profile";
+
+const profiles = [
+  profile.contact.github
+    ? { label: "GitHub", href: profile.contact.github, note: "Code & repositories" }
+    : null,
+  profile.contact.linkedin
+    ? { label: "LinkedIn", href: profile.contact.linkedin, note: "Professional profile" }
+    : null,
+  ...profile.contact.freelanceLinks.map((item) => ({
+    label: item.label,
+    href: item.url,
+    note: "Freelance profile",
+  })),
+].filter((item): item is { label: string; href: string; note: string } => item !== null);
+---
+
+<BaseLayout
+  title={`Contact | ${profile.wordmark}.`}
+  description={`Direct contact channels for ${profile.fullName}: career opportunities and freelance inquiries.`}
+>
+  <section class="page-hero" data-theme="dark">
+    <div class="container">
+      <h1 class="page-title">Contact</h1>
+      <p class="page-subtitle">
+        Direct channels for Data Science, BI, and ML Engineering roles as well as scoped client
+        projects.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-card primary-card">
+        <p class="eyebrow">Direct Contact</p>
+        <h2 class="card-heading">Send a message directly</h2>
+        <p class="card-copy">
+          For full-time opportunities, include the role and team context. For freelance or advisory
+          work, share a short summary of the problem, data environment, and timeline.
+        </p>
+        <div class="direct-actions">
+          <a href={`mailto:${profile.contact.email}`} class="btn btn-primary email-btn">
+            <Icon name="mail" size={18} />
+            {profile.contact.email}
+          </a>
+          {
+            profile.contact.whatsapp && (
+              <a
+                href={profile.contact.whatsapp.url}
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp ({profile.contact.whatsapp.display})
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        profiles.length > 0 && (
+          <div class="contact-card">
+            <p class="eyebrow">Profiles</p>
+            <h2 class="card-heading">External links</h2>
+            <ul class="profile-list">
+              {profiles.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="profile-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div>
+                      <span class="profile-label">{item.label}</span>
+                      <span class="profile-note">{item.note}</span>
+                    </div>
+                    <Icon name="arrow-up-right" size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .page-title {
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .page-subtitle {
+    margin-top: var(--space-4);
+    font-size: clamp(16px, 1.3vw, 19px);
+    color: var(--hero-muted);
+    max-width: 60ch;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .contact-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: clamp(24px, 3vw, 36px);
+  }
+
+  .card-heading {
+    margin-top: var(--space-2);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .card-copy {
+    margin-top: var(--space-3);
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  .direct-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .email-btn {
+    word-break: break-word;
+  }
+
+  .profile-list {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    min-height: 44px;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .profile-link:hover {
+    border-color: var(--ink);
+  }
+
+  .profile-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .profile-note {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+</style>

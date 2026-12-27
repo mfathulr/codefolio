@@ -1,0 +1,167 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "@/assets/portrait/fathul-portrait.png";
+import { profile } from "@/data/profile";
+import Icon from "./Icon.astro";
+---
+
+<section class="hero" data-theme="dark">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        I build intelligent<br />solutions.
+      </h1>
+      <p class="hero-role">{profile.roleLine}</p>
+      <div class="hero-actions">
+        <a href={profile.heroCtaHref} class="btn btn-primary hero-cta">
+          {profile.heroCtaLabel}
+          <Icon name="arrow-right" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="portrait-glow" aria-hidden="true"></div>
+      <Picture
+        src={portrait}
+        alt={`Portrait of ${profile.fullName}`}
+        widths={[360, 560, 760]}
+        sizes="(max-width: 767px) 280px, (max-width: 1023px) 340px, 440px"
+        formats={["avif", "webp"]}
+        fallbackFormat="webp"
+        loading="eager"
+        fetchpriority="high"
+        class="hero-portrait"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    overflow: hidden;
+    padding-top: var(--space-8);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: end;
+  }
+
+  .hero-copy {
+    padding-bottom: var(--space-4);
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--hero-text);
+    max-width: 14ch;
+  }
+
+  .hero-role {
+    margin-top: var(--space-4);
+    font-size: clamp(16px, 1.35vw, 19px);
+    font-weight: 400;
+    color: var(--hero-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .hero-actions {
+    margin-top: var(--space-6);
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    isolation: isolate;
+  }
+
+  .portrait-glow {
+    position: absolute;
+    inset: -4% -6% 0;
+    background: radial-gradient(
+      ellipse 78% 72% at 54% 48%,
+      rgba(20, 36, 59, 0.88) 0%,
+      rgba(20, 36, 59, 0.36) 44%,
+      rgba(11, 18, 32, 0) 78%
+    );
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .hero-portrait {
+    width: min(100%, 300px);
+    height: auto;
+    object-fit: cover;
+    object-position: center top;
+    /* Independent directional edge masks: left (24%), top (14%), right (16%), bottom preserved */
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 11%, #000 24%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 7%, #000 14%),
+      linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.55) 7%, #000 16%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 11%, #000 24%),
+      linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 7%, #000 14%),
+      linear-gradient(to left, transparent 0%, rgba(0, 0, 0, 0.55) 7%, #000 16%);
+    mask-composite: intersect;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-top: var(--space-6);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-8);
+      min-height: 410px;
+    }
+
+    .hero-copy {
+      align-self: center;
+      padding-bottom: var(--space-12);
+    }
+
+    .hero-visual {
+      justify-content: flex-end;
+    }
+
+    .hero-portrait {
+      width: min(100%, 360px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 55fr 45fr;
+      min-height: 440px;
+    }
+
+    .hero-copy {
+      padding-bottom: var(--space-16);
+    }
+
+    .hero-portrait {
+      width: min(100%, 488px);
+      aspect-ratio: 1.1 / 1;
+      object-fit: cover;
+      object-position: center 16%;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero-visual {
+      padding-right: 40px;
+    }
+  }
+</style>

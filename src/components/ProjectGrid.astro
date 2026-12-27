@@ -1,0 +1,34 @@
+---
+import type { WorkEntry } from "@/lib/work";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  entries: WorkEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<div class="project-grid" data-project-grid>
+  {entries.map((entry) => <ProjectCard entry={entry} />)}
+</div>
+
+<style>
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
