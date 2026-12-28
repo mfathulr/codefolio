@@ -45,6 +45,8 @@ const work = defineCollection({
         stack: z.array(z.string()).default([]),
         demoUrl: z.string().url().optional(),
         repoUrl: z.string().url().optional(),
+        slidesEmbedUrl: z.string().url().optional(),
+        slidesTitle: z.string().optional(),
         confidentialityNote: z.string().optional(),
       })
       .superRefine((data, ctx) => {

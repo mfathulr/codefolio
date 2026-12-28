@@ -27,6 +27,8 @@ stack:
   - "Cloudflare Pages"
 demoUrl: "https://civic-watch.pages.dev/"
 repoUrl: "https://github.com/mfathulr/civic-watch"
+slidesEmbedUrl: "https://docs.google.com/presentation/d/e/2PACX-1vTHUyB31AT_QNbLX3yr7mdfQaouQwPJ9Fgi9wmEXJLHYHFqcEUgAS65NKOzm52ePq0eo_p1F3ObUSEE/pubembed?start=false&loop=false&delayms=60000"
+slidesTitle: "Civic Watch presentation deck"
 confidentialityNote: "Independent analytical simulation built on public NYC Open Data datasets (erm2-nwe9 and cs9t-e3x8). Not an official New York City government performance assessment, does not measure employee productivity, and does not equate demand volume forecasts with staffing headcount requirements."
 ---
 

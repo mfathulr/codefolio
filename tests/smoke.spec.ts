@@ -133,6 +133,9 @@ test.describe("Draft exclusion and 404 handling", () => {
     await expect(
       page.locator('.case-links a[href="https://github.com/mfathulr/civic-watch"]')
     ).toBeVisible();
+    await expect(
+      page.locator('.slides-frame-wrap iframe[src^="https://docs.google.com/presentation/"]')
+    ).toBeVisible();
   });
 
   test("published After the Send case study is listed and accessible", async ({ page }) => {
